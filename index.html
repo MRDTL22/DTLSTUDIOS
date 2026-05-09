@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DTL Studios — Content Retainers 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+
+/* =====================================================
+   DESIGN SYSTEM — GROUND ZERO
+   Two surface types. One rule each.
+   LIGHT SURFACE: text = #111 min. labels = #666 min.
+   DARK SURFACE:  text = #FFF min. labels = #AAA min.
+   No exceptions. No gradients. No compromise.
+   ===================================================== */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 18px; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  line-height: 1.75;
+  background: #FFFFFF;
+  color: #111111;
+}
+
+/* ── TOKENS ──────────────────────────────────────── */
+/* DARK SURFACE: #0C0C0C */
+/* LIGHT SURFACE: #FFFFFF or #F6F5F2 */
+/* GOLD: #BF9420 */
+/* GOLD LIGHT: #D4A830 */
+/* ─────────────────────────────────────────────────── */
+
+/* ── LABEL STYLE (reused everywhere) ── */
+.label {
+  font-family: 'DM Mono', monospace;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  display: block;
+}
+.label-on-dark  { color: #AAAAAA; }
+.label-on-light { color: #777777; }
+.label-gold     { color: #BF9420; }
+
+/* ══════════════════════════════════════════════════
+   HEADER — dark surface
+   ══════════════════════════════════════════════════ */
+.header {
+  background: #0C0C0C;
+  padding: 24px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.header-logo {
+  font-family: 'Cormorant', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.5px;
+}
+.header-logo em { font-style: italic; color: #BF9420; }
+.header-tag { color: #AAAAAA; }
+
+/* ══════════════════════════════════════════════════
+   HERO — dark surface
+   ══════════════════════════════════════════════════ */
+.hero {
+  background: #0C0C0C;
+  padding: 100px 60px 90px;
+}
+.hero-inner { max-width: 880px; margin: 0 auto; }
+
+.hero-eyebrow {
+  margin-bottom: 36px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hero-eyebrow::after {
+  content: '';
+  flex: 1;
+  max-width: 80px;
+  height: 1px;
+  background: #BF9420;
+}
+
+.hero-headline {
+  font-family: 'Cormorant', serif;
+  font-size: clamp(56px, 8vw, 108px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -3px;
+  color: #FFFFFF;
+  margin-bottom: 48px;
+  text-wrap: balance;
+}
+.hero-headline em { font-style: italic; color: #BF9420; font-weight: 600; }
+
+.hero-body {
+  font-size: 20px;
+  color: #DDDDDD;
+  line-height: 1.85;
+  max-width: 660px;
+  font-weight: 400;
+  text-wrap: balance;
+}
+.hero-body p + p { margin-top: 20px; }
+.hero-body strong { color: #FFFFFF; font-weight: 600; }
+
+/* ── FOR / NOT FOR ── */
+.forblock {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 64px;
+}
+@media (max-width: 600px) { .forblock { grid-template-columns: 1fr; } }
+
+.forcol { padding: 36px 40px; background: #111111; }
+.forcol + .forcol { border-left: 1px solid rgba(255,255,255,0.08); }
+@media (max-width: 600px) { .forcol + .forcol { border-left: none; border-top: 1px solid rgba(255,255,255,0.08); } }
+
+.forcol-label { margin-bottom: 24px; }
+
+.forcol ul { list-style: none; }
+.forcol li {
+  font-size: 17px;
+  font-weight: 400;
+  color: #FFFFFF;
+  padding: 12px 0 12px 28px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  position: relative;
+  line-height: 1.4;
+}
+.forcol li:last-child { border-bottom: none; }
+.forcol.yes li::before { content: '✓'; position: absolute; left: 0; top: 14px; color: #BF9420; font-size: 13px; font-weight: 600; }
+.forcol.no  li::before { content: '×'; position: absolute; left: 0; top: 13px; color: #666666; font-size: 16px; }
+
+/* ══════════════════════════════════════════════════
+   SERVICE BLOCK — light surface
+   ══════════════════════════════════════════════════ */
+.service-block { background: #FFFFFF; }
+.service-block:nth-child(even) { background: #F6F5F2; }
+
+.service-intro {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 88px 60px 0;
+}
+.service-num { margin-bottom: 20px; }
+.service-title {
+  font-family: 'Cormorant', serif;
+  font-size: clamp(48px, 6vw, 80px);
+  font-weight: 700;
+  color: #111111;
+  line-height: 0.95;
+  letter-spacing: -2px;
+  margin-bottom: 28px;
+}
+.service-title em { font-style: italic; color: #BF9420; font-weight: 600; }
+.service-desc {
+  font-size: 19px;
+  color: #333333;
+  max-width: 600px;
+  line-height: 1.85;
+  margin-bottom: 64px;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+/* ══════════════════════════════════════════════════
+   TIER CARDS
+   ══════════════════════════════════════════════════ */
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 1120px;
+  margin: 0 auto;
+  border-top: 1px solid #E0E0E0;
+  border-left: 1px solid #E0E0E0;
+}
+@media (max-width: 900px) { .tiers { grid-template-columns: 1fr; border-left: none; } }
+
+/* ── shared card styles ── */
+.card {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #E0E0E0;
+  border-bottom: 1px solid #E0E0E0;
+}
+@media (max-width: 900px) { .card { border-right: none; border-left: 1px solid #E0E0E0; } }
+
+.card-seen   { background: #FFFFFF; }
+.card-sought { background: #FAFAF8; }
+.card-syn    { background: #0C0C0C; border-color: #0C0C0C; }
+
+/* card top */
+.card-top { padding: 36px 36px 28px; border-bottom: 1px solid #E0E0E0; }
+.card-syn .card-top { border-bottom-color: rgba(255,255,255,0.1); }
+
+.card-tier-label { margin-bottom: 24px; }
+.card-seen .card-tier-label   { color: #777777; }
+.card-sought .card-tier-label { color: #BF9420; }
+.card-syn .card-tier-label    { color: #AAAAAA; }
+
+.rec-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(191,148,32,0.12);
+  border: 1px solid rgba(191,148,32,0.35);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #BF9420;
+  margin-bottom: 24px;
+}
+
+.card-name {
+  font-family: 'Cormorant', serif;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.card-seen .card-name   { color: #111111; }
+.card-sought .card-name { color: #111111; }
+.card-syn .card-name    { color: #FFFFFF; }
+
+.card-tagline {
+  font-size: 15px;
+  color: #666666;
+  font-style: italic;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+.card-syn .card-tagline { color: #999999; }
+
+.card-price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.price-num {
+  font-family: 'Cormorant', serif;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+.card-seen .price-num   { color: #111111; }
+.card-sought .price-num { color: #111111; }
+.card-syn .price-num    { color: #BF9420; }
+
+.price-mo {
+  font-size: 17px;
+  color: #888888;
+  font-weight: 400;
+  align-self: flex-end;
+  padding-bottom: 6px;
+}
+.card-syn .price-mo { color: #777777; }
+
+.card-commit {
+  font-size: 13px;
+  color: #888888;
+  margin-top: 6px;
+  font-style: italic;
+}
+.card-syn .card-commit { color: #777777; }
+
+/* card body */
+.card-body { padding: 28px 36px; flex: 1; }
+
+.card-hook {
+  font-family: 'Cormorant', serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 22px;
+  font-style: italic;
+}
+.card-seen .card-hook   { color: #111111; }
+.card-sought .card-hook { color: #111111; }
+.card-syn .card-hook    { color: #FFFFFF; }
+
+.card-outcomes { list-style: none; margin-bottom: 28px; }
+.card-outcomes li {
+  font-size: 16px;
+  font-weight: 400;
+  padding: 10px 0 10px 22px;
+  position: relative;
+  border-bottom: 1px solid #EFEFEF;
+  line-height: 1.5;
+}
+.card-syn .card-outcomes li {
+  border-bottom-color: rgba(255,255,255,0.08);
+  color: #DDDDDD;
+}
+.card-seen .card-outcomes li,
+.card-sought .card-outcomes li { color: #222222; }
+.card-outcomes li:last-child { border-bottom: none; }
+.card-outcomes li::before {
+  content: '→';
+  position: absolute;
+  left: 0; top: 11px;
+  color: #BF9420;
+  font-size: 13px;
+}
+
+/* includes */
+.inc-label { margin-bottom: 10px; margin-top: 4px; }
+.card-seen .inc-label,
+.card-sought .inc-label { color: #777777; }
+.card-syn .inc-label    { color: #AAAAAA; }
+
+.inc-text {
+  font-size: 15px;
+  line-height: 1.85;
+  font-style: italic;
+}
+.card-seen .inc-text,
+.card-sought .inc-text { color: #555555; }
+.card-syn .inc-text    { color: #BBBBBB; }
+
+/* viability */
+.via-box {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-radius: 8px;
+}
+.card-seen .via-box,
+.card-sought .via-box {
+  background: #FFFFFF;
+  border: 1px solid #E8E8E8;
+}
+.card-syn .via-box {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.via-label { margin-bottom: 10px; }
+.card-seen .via-label,
+.card-sought .via-label { color: #666666; }
+.card-syn .via-label    { color: #AAAAAA; }
+
+.via-text {
+  font-size: 15px;
+  line-height: 1.8;
+  font-style: italic;
+}
+.card-seen .via-text,
+.card-sought .via-text { color: #444444; }
+.card-syn .via-text    { color: #CCCCCC; }
+
+/* card foot */
+.card-foot { padding: 24px 36px 36px; margin-top: auto; }
+.btn {
+  display: block;
+  text-align: center;
+  padding: 16px 24px;
+  border-radius: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: default;
+}
+.btn-ghost  { border: 1px solid #CCCCCC; color: #444444; background: transparent; }
+.btn-outline { border: 1px solid #BF9420; color: #BF9420; background: transparent; }
+.btn-solid  { border: 1px solid #BF9420; color: #0C0C0C; background: #BF9420; font-weight: 600; }
+
+/* ── BRIDGE ── */
+.bridge-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 60px 80px;
+}
+.bridge {
+  margin-top: 28px;
+  background: #0C0C0C;
+  border-radius: 12px;
+  padding: 36px 44px;
+}
+.bridge-label { margin-bottom: 14px; }
+.bridge p {
+  font-size: 18px;
+  color: #DDDDDD;
+  line-height: 1.85;
+  max-width: 760px;
+  font-weight: 400;
+}
+.bridge strong { color: #FFFFFF; font-weight: 600; }
+
+/* ══════════════════════════════════════════════════
+   CASE STUDY — dark surface
+   ══════════════════════════════════════════════════ */
+.case-study {
+  background: #0C0C0C;
+  padding: 72px 60px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.case-inner { max-width: 1120px; margin: 0 auto; }
+
+.case-eyebrow {
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 40px;
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 60px;
+  margin-bottom: 32px;
+}
+@media (max-width: 720px) { .case-grid { grid-template-columns: 1fr; gap: 36px; } }
+
+.case-name {
+  font-family: 'Cormorant', serif;
+  font-size: 44px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.case-role {
+  color: #AAAAAA;
+  margin-bottom: 28px;
+}
+.case-text {
+  font-size: 18px;
+  color: #DDDDDD;
+  line-height: 1.9;
+  font-weight: 400;
+}
+.case-text + .case-text { margin-top: 16px; }
+
+.case-stats { display: flex; flex-direction: column; gap: 28px; }
+@media (max-width: 720px) { .case-stats { flex-direction: row; flex-wrap: wrap; } }
+.case-stat { border-left: 2px solid #BF9420; padding-left: 18px; }
+.stat-num {
+  font-family: 'Cormorant', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  margin-bottom: 5px;
+}
+.stat-label { font-size: 14px; color: #AAAAAA; line-height: 1.5; font-weight: 400; }
+
+.case-disc {
+  font-size: 14px;
+  color: #BBBBBB;
+  line-height: 1.9;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 24px;
+  font-style: italic;
+  font-weight: 400;
+  max-width: 880px;
+}
+
+/* ══════════════════════════════════════════════════
+   MULTI VERTICAL — dark surface
+   ══════════════════════════════════════════════════ */
+.multi {
+  background: #111111;
+  padding: 100px 60px;
+}
+.multi-inner { max-width: 900px; margin: 0 auto; }
+.multi h2 {
+  font-family: 'Cormorant', serif;
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.0;
+  letter-spacing: -2px;
+  margin: 24px 0 28px;
+  text-wrap: balance;
+}
+.multi h2 em { font-style: italic; color: #BF9420; font-weight: 600; }
+.multi-body {
+  font-size: 19px;
+  color: #CCCCCC;
+  max-width: 640px;
+  line-height: 1.85;
+  margin-bottom: 52px;
+  font-weight: 400;
+  text-wrap: balance;
+}
+.multi-body strong { color: #FFFFFF; font-weight: 600; }
+
+.combos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 12px;
+  overflow: hidden;
+}
+@media (max-width: 620px) { .combos { grid-template-columns: 1fr; } }
+
+.combo {
+  background: #1A1A1A;
+  padding: 32px 28px;
+}
+.combo-label { margin-bottom: 14px; color: #AAAAAA; }
+.combo-desc { font-size: 17px; color: #DDDDDD; margin-bottom: 20px; line-height: 1.6; font-weight: 400; }
+.combo-price {
+  font-family: 'Cormorant', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+.combo-note { font-size: 13px; color: #AAAAAA; font-weight: 400; }
+.combo-note span { color: #BF9420; }
+
+/* ══════════════════════════════════════════════════
+   ENGAGEMENT — light surface
+   ══════════════════════════════════════════════════ */
+.engagement {
+  background: #FFFFFF;
+  padding: 100px 60px;
+  border-top: 1px solid #E8E8E8;
+}
+.engagement-inner { max-width: 900px; margin: 0 auto; }
+.engagement h2 {
+  font-family: 'Cormorant', serif;
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.0;
+  letter-spacing: -2px;
+  margin: 24px 0 52px;
+}
+
+.eng-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: #E8E8E8;
+  border: 1px solid #E8E8E8;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+@media (max-width: 640px) { .eng-grid { grid-template-columns: 1fr; } }
+
+.eng-item { background: #FAFAF8; padding: 32px 32px; }
+.eng-item-label { margin-bottom: 10px; color: #777777; }
+.eng-item-val {
+  font-size: 21px;
+  color: #111111;
+  font-weight: 600;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.eng-item-desc { font-size: 16px; color: #333333; line-height: 1.85; font-weight: 400; }
+
+/* notes — dark treatment for visual break */
+.note-card {
+  background: #0C0C0C;
+  border-radius: 12px;
+  padding: 36px 40px;
+  margin-top: 20px;
+}
+.note-card p {
+  font-size: 17px;
+  color: #DDDDDD;
+  line-height: 1.9;
+  font-weight: 400;
+}
+.note-card p + p { margin-top: 16px; }
+.note-card strong { color: #FFFFFF; font-weight: 600; }
+
+/* ══════════════════════════════════════════════════
+   FOOTER — dark surface
+   ══════════════════════════════════════════════════ */
+.footer {
+  background: #0C0C0C;
+  padding: 88px 60px;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.footer-inner { max-width: 520px; margin: 0 auto; }
+.footer-logo {
+  font-family: 'Cormorant', serif;
+  font-size: 44px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -1px;
+  margin-bottom: 14px;
+}
+.footer-logo em { font-style: italic; color: #BF9420; font-weight: 600; }
+.footer-tagline {
+  font-family: 'Cormorant', serif;
+  font-size: 21px;
+  font-style: italic;
+  color: #BBBBBB;
+  margin-bottom: 52px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+.footer-contact-label { margin-bottom: 14px; color: #AAAAAA; }
+.footer-email { font-size: 22px; color: #BF9420; margin-bottom: 8px; font-weight: 400; }
+.footer-web   { font-size: 16px; color: #BBBBBB; margin-bottom: 52px; font-weight: 400; }
+.footer-rule  { height: 1px; background: rgba(255,255,255,0.08); margin-bottom: 28px; }
+.footer-legal { font-size: 14px; color: #BBBBBB; line-height: 2; font-weight: 400; }
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════ */
+@media (max-width: 720px) {
+  .header   { padding: 20px 24px; }
+  .hero     { padding: 64px 24px 60px; }
+  .service-intro { padding: 64px 24px 0; }
+  .bridge-wrap   { padding: 0 24px 60px; }
+  .case-study    { padding: 56px 24px; }
+  .multi         { padding: 72px 24px; }
+  .engagement    { padding: 72px 24px; }
+  .footer        { padding: 64px 24px; }
+  .card-top, .card-body, .card-foot { padding-left: 24px; padding-right: 24px; }
+  .tiers { border-left: none; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header class="header">
+  <div class="header-logo">DTL <em>Studios</em></div>
+  <span class="label label-on-dark header-tag">Content Retainers · 2026</span>
+</header>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="label label-gold">Boutique Content Production · 14 Years</span>
+    </div>
+    <h1 class="hero-headline">
+      Most agencies<br>sell you <em>activity.</em><br>We sell results.
+    </h1>
+    <div class="hero-body">
+      <p>DTL Studios is a boutique content production agency built around one principle: <strong>your content should do something.</strong> Not just exist. Not fill a calendar. It should move people toward your brand, your offer, your authority.</p>
+      <p>With 14 years across YouTube, podcasting, and social media, we maintain a <strong>deliberately small client roster.</strong> Every brand gets the full weight of our attention, instinct, and expertise. We don't outsource. We don't automate your voice. We think, then we build.</p>
+    </div>
+    <div class="forblock">
+      <div class="forcol yes">
+        <span class="label label-gold forcol-label">This is for you if</span>
+        <ul>
+          <li>You're building a brand, not just a channel</li>
+          <li>You want content that attracts, not just appears</li>
+          <li>You value expertise over cheap volume</li>
+          <li>You treat content as a long-term asset</li>
+          <li>You're ready to be serious about your platform</li>
+        </ul>
+      </div>
+      <div class="forcol no">
+        <span class="label label-on-dark forcol-label">This is not for you if</span>
+        <ul>
+          <li>You want the cheapest option available</li>
+          <li>You need 50 posts a week at any quality</li>
+          <li>You've never invested in your content before</li>
+          <li>You want to micromanage the creative process</li>
+          <li>You're looking for a VA, not a strategist</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ YOUTUBE ══════════ -->
+<div class="service-block">
+  <div class="service-intro">
+    <span class="label label-gold service-num">Service 01</span>
+    <h2 class="service-title">YouTube <em>Production</em></h2>
+    <p class="service-desc">YouTube rewards consistency and quality above everything else. We build channels that compound — where each video earns authority, attracts new viewers, and converts interest into a loyal audience.</p>
+  </div>
+
+  <div class="tiers">
+    <!-- SEEN -->
+    <div class="card card-seen">
+      <div class="card-top">
+        <span class="label card-tier-label">Seen</span>
+        <div class="card-name">Seen</div>
+        <div class="card-tagline">Your channel becomes undeniable</div>
+        <div class="card-price">
+          <span class="price-num">$750</span>
+          <span class="price-mo">/mo</span>
+        </div>
+        <div class="card-commit">3-month minimum commitment</div>
+      </div>
+      <div class="card-body">
+        <div class="card-hook">You show up — professionally, consistently, without compromise.</div>
+        <ul class="card-outcomes">
+          <li>Your channel reflects your brand quality — no more embarrassing production</li>
+          <li>Viewers who discover you see a credible presence worth following</li>
+          <li>You publish on time, every time, without the chaos of doing it yourself</li>
+        </ul>
+        <span class="label inc-label">What this involves</span>
+        <div class="inc-text">One long-form video per week — full production, thumbnail design, title optimisation, upload and scheduling. No Shorts at this tier. Delivered to final standard —</div>
+        <div class="via-box">
+          <span class="label via-label">Right for you if</span>
+          <div class="via-text">Creators, coaches, consultants, and business owners who understand that video builds trust faster than any other format. One new client, booking, or opportunity generated through YouTube covers this investment many times over.</div>
+        </div>
+      </div>
+      <div class="card-foot"><span class="btn btn-ghost">Enquire</span></div>
+    </div>
+
+    <!-- SOUGHT -->
+    <div class="card card-sought">
+      <div class="card-top">
+        <span class="label card-tier-label">Sought</span>
+        <div class="card-name">Sought</div>
+        <div class="card-tagline">New audiences find you — and stay</div>
+        <div class="card-price">
+          <span class="price-num">$1,050</span>
+          <span class="price-mo">/mo</span>
+        </div>
+        <div class="card-commit">3-month minimum commitment</div>
+      </div>
+      <div class="card-body">
+        <div class="card-hook">Your channel grows — search, suggested, and browse all work in your favour.</div>
+        <ul class="card-outcomes">
+          <li>Two long-form videos per week — double the content, double the discoverability</li>
+          <li>Four Shorts per week published consistently throughout the month</li>
+          <li>SEO and keyword strategy ensures every video is built to be found, not just made</li>
+          <li>More content means more performance data — strategy sharpens faster</li>
+        </ul>
+        <span class="label inc-label">What this involves</span>
+        <div class="inc-text">Two long-form videos per week plus four Shorts per week — all fully produced, titled, optimised, and scheduled. SEO and keyword strategy, competitive research, thumbnail direction, monthly performance review call.</div>
+        <div class="via-box">
+          <span class="label via-label">Right for you if</span>
+          <div class="via-text">You have a point of view worth finding and an audience worth building. Where engineered audience growth translates directly into revenue, reputation, or opportunity. You may be there already, or building toward it. Either is the right reason.</div>
+        </div>
+      </div>
+      <div class="card-foot"><span class="btn btn-outline">Enquire</span></div>
+    </div>
+
+    <!-- SYNONYMOUS -->
+    <div class="card card-syn">
+      <div class="card-top">
+        <span class="rec-flag">⭑ Recommended</span>
+        <div class="card-name">Synonymous</div>
+        <div class="card-tagline">You become the name in your niche</div>
+        <div class="card-price">
+          <span class="price-num">$1,800</span>
+          <span class="price-mo">/mo</span>
+        </div>
+        <div class="card-commit">3-month minimum commitment</div>
+      </div>
+      <div class="card-body">
+        <div class="card-hook">Your channel leads. When someone wants guidance in your industry, your name comes up first.</div>
+        <ul class="card-outcomes">
+          <li>Two long-form videos per week plus a Short every single day — maximum algorithmic surface area</li>
+          <li>You're not making videos — you're building a compounding brand asset with daily presence</li>
+          <li>A full content strategy roadmap means every video serves a purpose beyond the view count</li>
+          <li>Quarterly strategy sessions ensure you stay ahead of platform shifts, not scrambling to catch up</li>
+          <li>Your channel becomes the reference point competitors measure themselves against</li>
+        </ul>
+        <span class="label inc-label">What this involves</span>
+        <div class="inc-text">Two long-form videos per week plus seven Shorts per week (one daily) — all fully produced and scheduled. Full content strategy roadmap, deep competitor and trend tracking, audience insight reporting, quarterly strategy calls, priority turnaround.</div>
+        <div class="via-box">
+          <span class="label via-label">Right for you if</span>
+          <div class="via-text">You're treating YouTube as a long-term business asset, not a marketing experiment. A single speaking engagement, consulting retainer, or high-ticket client sourced from the platform makes this retainer inconsequential by comparison. The goal is category ownership.</div>
+        </div>
+      </div>
+      <div class="card-foot"><span class="btn btn-solid">Enquire Now</span></div>
+    </div>
+  </div>
+
+  <div class="bridge-wrap">
+    <div class="bridge">
+      <span class="label label-gold bridge-label">The honest difference</span>
+      <p>Seen gets you one professional video a week — the credible, consistent presence every channel needs. Sought doubles your long-form output and adds four Shorts a week, putting you in multiple algorithm queues at once. <strong>Synonymous</strong> goes further: two long-form videos plus a Short every single day, wrapped in a full strategy roadmap and quarterly direction calls. For $750 more than Sought, it is the tier where volume stops being content and starts being dominance.</p>
+    </div>
+  </div>
+</div>
+
+<!-- YouTube Case Study -->
+<div class="case-study">
+  <div class="case-inner">
+    <span class="label label-gold case-eyebrow">Client Result · YouTube</span>
+    <div class="case-grid">
+      <div>
+        <div class="case-name">Nick Kelly</div>
+        <span class="label case-role">Author · Speaker · YouTube Creator</span>
+        <p class="case-text">Nick arrived with a clear point of view and no YouTube presence. In five months his channel reached full monetization — a threshold fewer than 1% of channels ever achieve. What followed wasn't planned: a book launch, inbound speaking invitations, and a channel that now generates consistent monthly revenue on its own.</p>
+        <p class="case-text">The channel became a platform that created opportunities Nick hadn't engineered. That's what authority built correctly produces — demand you didn't have to manufacture.</p>
+      </div>
+      <div class="case-stats">
+        <div class="case-stat"><div class="stat-num">5 months</div><div class="stat-label">To full YouTube monetization</div></div>
+        <div class="case-stat"><div class="stat-num">&lt;1%</div><div class="stat-label">Of channels reach this threshold</div></div>
+        <div class="case-stat"><div class="stat-num">Book. Stage. Income.</div><div class="stat-label">Outcomes generated beyond the channel</div></div>
+      </div>
+    </div>
+    <p class="case-disc">Every creator, audience, and content category is different. Nick's result reflects a specific combination of timing, subject matter, execution, and strategy decisions unique to his engagement. We share this to illustrate what is possible — not to make a promise about your outcome. We don't offer performance guarantees because no honest agency can.</p>
+  </div>
+</div>
+
+<!-- ══════════ PODCAST ══════════ -->
+<div class="service-block">
+  <div class="service-intro">
+    <span class="label label-gold service-num">Service 02</span>
+    <h2 class="service-title">Podcast <em>Production</em></h2>
+    <p class="service-desc">A podcast is a long-term trust machine — if the production matches the content. We handle everything from raw recording to final distributed episode and every asset in between.</p>
+  </div>
+
+  <div class="tiers">
+    <div class="card card-seen">
+      <div class="card-top">
+        <span class="label card-tier-label">Seen</span>
+        <div class="card-name">Seen</div>
+        <div class="card-tagline">Your show sounds like it deserves listeners</div>
+        <div class="card-price"><span class="price-num">$750</span><span class="price-mo">/mo</span></div>
+        <div class="card-commit">3-month minimum commitment</div>
+      </div>
+      <div class="card-body">
+        <div class="card-hook">Every episode is published on time, everywhere — and sounds like a real show.</div>
+        <ul class="card-outcomes">
+          <li>New listeners hear a professional, polished show from episode one</li>
+          <li>Consistent publishing builds the trust loop that podcast audiences reward</li>
+          <li>Your brand is elevated by how the show sounds, looks, and lands</li>
+        </ul>
+        <span class="label inc-label">What this involves</span>
+        <div class="inc-text">One episode per week — full audio and video production, episode thumbnail, show notes, upload and distribution to all major platforms.</div>
+        <div class="via-box">
+          <span class="label via-label">Right for you if</span>
+          <div class="via-text">Thought leaders, educators, service providers, and business owners using long-form audio to build trust that turns listeners into clients. A single conversion — one coaching client, one consulting enquiry, one product sale — justifies this retainer in full.</div>
+        </div>
+      </div>
+      <div class="card-foot"><span class="btn btn-ghost">Enquire</span></div>
+    </div>
+
+    <div class="card card-sought">
+      <div class="card-top">
+        <span class="label card-tier-label">Sought</span>
+        <div class="card-name">Sought</div>
+        <div class="card-tagline">Your show grows its own audience</div>
+        <div class="card-price"><span class="price-num">$1,050</span><span class="price-mo">/mo</span></div>
+        <div class="card-commit">3-month minimum commitment</div>
+      </div>
+      <div class="card-body">
+        <div class="card-hook">Episodes are produced and positioned to be discovered — not just consumed by existing followers.</div>
+        <ul class="card-outcomes">
+          <li>Four short-form clips per episode extend your reach across platforms every week</li>
+          <li>Two standalone long-form clips (4–8 minutes) per episode act as independent content — reaching new audiences who haven't heard the full show</li>
+          <li>Each episode is repurposed into two fully written long-form posts — searchable content that keeps working between releases</li>
+          <li>Monthly strategy call reviews listener growth data and adjusts direction accordingly</li>
+        </ul>
+        <span class="label inc-label">What this involves</span>
+        <div class="inc-text">Everything in Seen, plus: four short-form clips per episode, two standalone long-form clips (4–8 minutes) per episode, two long-form written posts per episode, cross-platform distribution strategy, monthly listener growth strategy call.</div>
+        <div class="via-box">
+          <span class="label via-label">Right for you if</span>
+          <div class="via-text">You have a show with an audience and you're ready for it to grow beyond your existing network. Where more listeners means more leads, greater sponsorship value, or a bigger platform for launches and offers. Both current success and aspiration are valid entry points.</div>
+        </div>
+      </div>
+      <div class="card-foot"><span class="btn btn-outline">Enquire</span></div>
+    </div>
+
+    <div class="card card-syn">
+      <div class="card-top">
+        <span class="rec-flag">⭑ Recommended</span>
+        <div class="card-name">Synonymous</div>
+        <div class="card-tagline">Your show becomes the reference point</div>
+        <div class="card-price"><span class="price-num">$1,800</span><span class="price-mo">/mo</span></div>
+        <div class="card-commit">3-month minimum commitment</div>
+      </div>
+      <div class="card-body">
+        <div class="card-hook">You're not running a podcast anymore. You're building the leading show in your category — releasing twice a week and dominating short-form daily.</div>
+        <ul class="card-outcomes">
+          <li>Two episodes per week — twice the content, twice the discoverability, twice the authority signals</li>
+          <li>Daily Shorts distributed across YouTube, TikTok, and Instagram — your show is impossible to ignore</li>
+          <li>Guest and topic strategy engineered around audience growth and sponsorship positioning</li>
+          <li>Every episode is repurposed into a newsletter — your audience hears from you between releases</li>
+          <li>A professionally produced sponsorship deck positions your show to attract paid partnerships</li>
+          <li>Cross-promotion strategy identifies and activates adjacent audiences in your niche</li>
+          <li>Quarterly show health reviews ensure direction, positioning, and content stay completely aligned</li>
+        </ul>
+        <span class="label inc-label">What this involves</span>
+        <div class="inc-text">Everything in Sought, plus: two episodes per week (full production), daily Shorts published across YouTube, TikTok, and Instagram, guest and topic strategy, episode repurposed as newsletter issue, sponsorship deck production, cross-promotion strategy, full platform authority roadmap, quarterly show health review and direction calls.</div>
+        <div class="via-box">
+          <span class="label via-label">Right for you if</span>
+          <div class="via-text">Your show is — or is being built to be — a primary business asset. For established creators, growing professionals, and serious brands where the podcast generates direct return through sponsorships, listener conversions, or premium offerings. You're building something that operates as a business in its own right.</div>
+        </div>
+      </div>
+      <div class="card-foot"><span class="btn btn-solid">Enquire Now</span></div>
+    </div>
+  </div>
+
+  <div class="bridge-wrap">
+    <div class="bridge">
+      <span class="label label-gold bridge-label">The honest difference</span>
+      <p>Seen gives you a professional show that deserves its audience. Sought turns every episode into a full week of content — four short clips, two standalone long-form clips, and two written posts, all working continuously between releases. <strong>Synonymous</strong> doubles the episode output, adds a Short every single day across YouTube, TikTok, and Instagram, and wraps it in the full infrastructure of a serious media brand: newsletter, sponsorship deck, cross-promotion, and quarterly direction. For $750 more than Sought, it is the tier where a podcast becomes a category-defining platform.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Podcast Case Study -->
+<div class="case-study">
+  <div class="case-inner">
+    <span class="label label-gold case-eyebrow">Client Result · Podcast</span>
+    <div class="case-grid">
+      <div>
+        <div class="case-name">Military Cashflow</div>
+        <span class="label case-role">Dan Wynn &amp; Mike Glaspie · Finance &amp; Independence Podcast</span>
+        <p class="case-text">Military Cashflow had a strong show and a clearly defined niche. What they needed was a platform that matched the quality of their message. Within a year, their YouTube channel grew from 4,000 to 13,000 subscribers — and the show began generating passive income for two hosts genuinely committed to the message they teach.</p>
+        <p class="case-text">The podcast stopped being just a show. It became a vehicle for the financial independence Dan and Mike were teaching their audience to build.</p>
+      </div>
+      <div class="case-stats">
+        <div class="case-stat"><div class="stat-num">4k → 13k</div><div class="stat-label">YouTube subscribers in under 12 months</div></div>
+        <div class="case-stat"><div class="stat-num">225%</div><div class="stat-label">Subscriber growth</div></div>
+        <div class="case-stat"><div class="stat-num">Passive income</div><div class="stat-label">Generated through the platform</div></div>
+      </div>
+    </div>
+    <p class="case-disc">Every podcast, host dynamic, and audience is different. Military Cashflow's growth reflects a specific set of content decisions, timing, and execution unique to their engagement. We share this to demonstrate what is achievable — not to project your outcome.</p>
+  </div>
+</div>
+
+<!-- ══════════ SOCIAL ══════════ -->
+<div class="service-block">
+  <div class="service-intro">
+    <span class="label label-gold service-num">Service 03</span>
+    <h2 class="service-title">Social Media <em>Management</em></h2>
+    <p class="service-desc">Social media is not a megaphone. It's a daily demonstration of expertise. We build presences that attract the right people, earn algorithmic reach, and make your brand impossible to ignore.</p>
+  </div>
+
+  <div class="tiers">
+    <div class="card card-seen">
+      <div class="card-top">
+        <span class="label card-tier-label">Seen</span>
+        <div class="card-name">Seen</div>
+        <div class="card-tagline">Your presence becomes impossible to dismiss</div>
+        <div class="card-price"><span class="price-num">$750</span><span class="price-mo">/mo</span></div>
+        <div class="card-commit">3-month minimum commitment</div>
+      </div>
+      <div class="card-body">
+        <div class="card-hook">Consistent, professional content that signals you're active, credible, and worth following.</div>
+        <ul class="card-outcomes">
+          <li>15 posts per month across two platforms — a professional presence wherever your audience is</li>
+          <li>New visitors see a brand worth trusting — not a dead profile</li>
+          <li>Your social channels stop being a liability and become a credible, working asset</li>
+        </ul>
+        <span class="label inc-label">What this involves</span>
+        <div class="inc-text">15 posts per month across two platforms — content creation, copywriting, design, scheduling and publishing. Strategy brief at onboarding sets the direction.</div>
+        <div class="via-box">
+          <span class="label via-label">Right for you if</span>
+          <div class="via-text">A local business owner, independent professional, creator, or service provider where one booking, enquiry, listing, or sale per month from social more than covers the retainer. A real estate agent landing a single additional listing. A gym owner signing three new members. A consultant booking one discovery call that closes.</div>
+        </div>
+      </div>
+      <div class="card-foot"><span class="btn btn-ghost">Enquire</span></div>
+    </div>
+
+    <div class="card card-sought">
+      <div class="card-top">
+        <span class="label card-tier-label">Sought</span>
+        <div class="card-name">Sought</div>
+        <div class="card-tagline">Your content earns reach — not just likes</div>
+        <div class="card-price"><span class="price-num">$1,050</span><span class="price-mo">/mo</span></div>
+        <div class="card-commit">3-month minimum commitment</div>
+      </div>
+      <div class="card-body">
+        <div class="card-hook">Platform-native strategy turns your content into a growth engine that feeds itself.</div>
+        <ul class="card-outcomes">
+          <li>45 posts per month across two platforms — sustained daily presence in your audience's feed</li>
+          <li>Algorithm signals compound — frequency and quality combined earn disproportionate reach</li>
+          <li>Monthly analytics review means the strategy is always improving, never static</li>
+        </ul>
+        <span class="label inc-label">What this involves</span>
+        <div class="inc-text">45 posts per month across two platforms — content creation, copywriting, design, scheduling and publishing. Content mix optimisation, engagement strategy, monthly analytics review.</div>
+        <div class="via-box">
+          <span class="label via-label">Right for you if</span>
+          <div class="via-text">You have an active presence and proven offers — now you need strategy and execution to scale both simultaneously. For coaches, educators, service businesses, and creators where a growing, engaged following directly translates into more revenue, more bookings, or a larger launch. The intent to grow is the qualification.</div>
+        </div>
+      </div>
+      <div class="card-foot"><span class="btn btn-outline">Enquire</span></div>
+    </div>
+
+    <div class="card card-syn">
+      <div class="card-top">
+        <span class="rec-flag">⭑ Recommended</span>
+        <div class="card-name">Synonymous</div>
+        <div class="card-tagline">You're the account people tag, share, and reference</div>
+        <div class="card-price"><span class="price-num">$1,800</span><span class="price-mo">/mo</span></div>
+        <div class="card-commit">3-month minimum commitment</div>
+      </div>
+      <div class="card-body">
+        <div class="card-hook">You hold a position in your niche across every platform your audience uses. There is nowhere they can go and not find you.</div>
+        <ul class="card-outcomes">
+          <li>90 posts per month across five platforms — your brand is everywhere your audience is, every single day</li>
+          <li>Content strategy converts at every stage — awareness, consideration, action — across all five channels</li>
+          <li>Proactive trend and conversation monitoring means you lead the moment, not follow it</li>
+          <li>Your social presence becomes a measurable, multi-channel driver of revenue — not a cost centre</li>
+        </ul>
+        <span class="label inc-label">What this involves</span>
+        <div class="inc-text">90 posts per month across five platforms — content creation, copywriting, design, scheduling and publishing. Proactive trend monitoring, content strategy roadmap, monthly analytics across all channels, quarterly positioning review and brand voice audit.</div>
+        <div class="via-box">
+          <span class="label via-label">Right for you if</span>
+          <div class="via-text">You're a brand, business, or creator for whom social media is a primary driver of revenue and reputation. Multiple platforms, multiple offers, a community that needs to be led with intention. You understand that at this level, inconsistency is the most expensive decision you can make.</div>
+        </div>
+      </div>
+      <div class="card-foot"><span class="btn btn-solid">Enquire Now</span></div>
+    </div>
+  </div>
+
+  <div class="bridge-wrap">
+    <div class="bridge">
+      <span class="label label-gold bridge-label">The honest difference</span>
+      <p>Seen puts you on the board — 15 posts a month across two platforms, professional and consistent. Sought steps up to 45 posts across those same two platforms, turning consistency into genuine daily presence. <strong>Synonymous</strong> expands to 90 posts across five platforms — your brand becomes genuinely unavoidable wherever your audience lives, with the trend monitoring, strategy roadmap, and quarterly brand audits to keep it coherent at scale. For $750 more than Sought, it is total platform dominance.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Social Case Study -->
+<div class="case-study">
+  <div class="case-inner">
+    <span class="label label-gold case-eyebrow">Client Result · Social Media</span>
+    <div class="case-grid">
+      <div>
+        <div class="case-name">Emily Letts</div>
+        <span class="label case-role">Therapist · Podcast Host · Community Builder</span>
+        <p class="case-text">Emily's Instagram had 2,000 followers and almost no engagement when we began in September 2025. By March 2026 — six months later — she had grown to 13,000 followers with a 13% engagement rate. The kind of number that stops brands and algorithms alike from ignoring you.</p>
+        <p class="case-text">The social growth became a launchpad. Emily used the momentum to launch a podcast that debuted in the global top 6%, and opened high-ticket cohort offerings to a community that was genuinely ready for them.</p>
+      </div>
+      <div class="case-stats">
+        <div class="case-stat"><div class="stat-num">2k → 13k</div><div class="stat-label">Instagram followers in 6 months</div></div>
+        <div class="case-stat"><div class="stat-num">13%</div><div class="stat-label">Engagement rate — industry avg is 1–3%</div></div>
+        <div class="case-stat"><div class="stat-num">Top 6%</div><div class="stat-label">Global podcast ranking at launch</div></div>
+      </div>
+    </div>
+    <p class="case-disc">Every brand, creator, and audience is entirely different. Emily's results reflect a specific combination of content strategy, niche dynamics, timing, and execution decisions unique to her engagement. We share this to show what is possible — not what is guaranteed. No ethical agency can promise performance.</p>
+  </div>
+</div>
+
+<!-- ══ MULTI VERTICAL ══ -->
+<section class="multi">
+  <div class="multi-inner">
+    <span class="label label-gold">For Serious Brands</span>
+    <h2>The brands that <em>win</em> show up everywhere.</h2>
+    <p class="multi-body">The most significant transformations we've been part of happened when a client stopped treating YouTube, podcasting, and social as separate channels and started treating them as one integrated authority engine. <strong>Each channel makes the others more powerful.</strong> We offer combined retainers for clients ready to build that flywheel.</p>
+    <div class="combos">
+      <div class="combo">
+        <span class="label combo-label">Two Verticals</span>
+        <div class="combo-desc">Any two services at your chosen tier</div>
+        <div class="combo-price">Save 10%</div>
+        <div class="combo-note">E.g. YouTube T2 + Podcast T2 — <span>$1,890/mo</span></div>
+      </div>
+      <div class="combo">
+        <span class="label combo-label">Three Verticals</span>
+        <div class="combo-desc">YouTube + Podcast + Social at your chosen tier</div>
+        <div class="combo-price">Save 15%</div>
+        <div class="combo-note">E.g. all T2 — <span>~$2,677/mo</span></div>
+      </div>
+      <div class="combo">
+        <span class="label combo-label">Bespoke</span>
+        <div class="combo-desc">Custom scope, mixed tiers across verticals</div>
+        <div class="combo-price">Custom</div>
+        <div class="combo-note">Scoped to your strategy — <span>let's talk</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ENGAGEMENT ══ -->
+<section class="engagement">
+  <div class="engagement-inner">
+    <span class="label label-gold">How We Work</span>
+    <h2>Clean, simple,<br>no surprises.</h2>
+    <div class="eng-grid">
+      <div class="eng-item">
+        <span class="label eng-item-label">Commitment Structure</span>
+        <div class="eng-item-val">3-month minimum, always</div>
+        <div class="eng-item-desc">All engagements are 3-month commitments. No month-to-month. Content authority is a compounding asset and real momentum requires a 90-day runway. All engagements begin on the 20th of any month.</div>
+      </div>
+      <div class="eng-item">
+        <span class="label eng-item-label">Forward Planning &amp; Continuity</span>
+        <div class="eng-item-val">Confirmed one month in advance</div>
+        <div class="eng-item-desc">One month before your engagement ends, you receive a renewal confirmation. Confirm your next 3-month period by that date to maintain your roster slot and keep production momentum unbroken. Slots not renewed in time are released to our waitlist.</div>
+      </div>
+      <div class="eng-item">
+        <span class="label eng-item-label">Onboarding</span>
+        <div class="eng-item-val">14-day process</div>
+        <div class="eng-item-desc">Brand intake, voice documentation, content audit, and strategy brief — completed before a single piece of content is produced. Must be completed by the 6th of any month to begin on the 20th. After the 6th, start date moves to the following month's 20th.</div>
+      </div>
+      <div class="eng-item">
+        <span class="label eng-item-label">Client Roster</span>
+        <div class="eng-item-val">Intentionally limited</div>
+        <div class="eng-item-desc">We maintain a small roster by design. If we're at capacity, you'll be notified. Quality over volume is the founding principle — for our work and our client base.</div>
+      </div>
+
+      <div class="eng-item">
+        <span class="label eng-item-label">Communication</span>
+        <div class="eng-item-val">Direct — no account managers</div>
+        <div class="eng-item-desc">You work directly with the principal — not a junior account manager relaying messages. 14 years of expertise, available to you directly.</div>
+      </div>
+    </div>
+    <div class="note-card">
+      <p><strong>A note on scope:</strong> Every retainer begins with a strategy brief that defines what success looks like for your brand. Production is built around that outcome — not the other way around. If your goal changes, your strategy changes with it.</p>
+      <p><strong>A note on past work:</strong> We don't share portfolio samples or previous client content — and the reason matters. A video we built for a finance creator in Chicago tells you nothing about what we'd build for a wellness brand in New York. The audience is different. The algorithm relationship is different. The tone, hooks, content architecture, and platform timing — all of it is different.</p>
+      <p>The platform landscape also shifts constantly, often without warning. Instagram has restructured how it surfaces content multiple times in the past two years alone. YouTube's recommendation algorithm has repeatedly shifted its weighting between click-through rate, watch time, and satisfaction signals — sometimes making previously winning strategies actively harmful. TikTok trend cycles now move in windows of days, not weeks. What performed for a client six months ago may be precisely the approach that suppresses your reach today. The conditions that produced any result may simply no longer exist.</p>
+      <p>What we bring is 14 years of production instinct applied to what's happening right now — not a showreel of what worked for someone else.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">DTL <em>Studios</em></div>
+    <div class="footer-tagline">"Fourteen years in. Still the most interesting work we do."</div>
+    <span class="label footer-contact-label">Start the conversation</span>
+    <div class="footer-email">waseem@dtl.agency</div>
+    <div class="footer-web">www.dtl.agency</div>
+    <div class="footer-rule"></div>
+    <div class="footer-legal">DTL Studios · Cape Town, South Africa · Serving clients globally<br>Pricing in USD · Rates valid for 2026 · Subject to availability</div>
+  </div>
+</footer>
+
+</body>
+</html>
